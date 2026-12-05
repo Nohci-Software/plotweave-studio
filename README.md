@@ -55,10 +55,9 @@ Open `index.html`, run `Start Plotweave.bat`, or serve the folder with any stati
 
 ## Быстрый старт
 
-1. Откройте сайт: [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/).
-2. Для локального запуска откройте `index.html` двойным кликом.
-3. Либо запустите `Start Plotweave.bat` — он откроет приложение в браузере по умолчанию.
-4. Либо поднимите локальный статический сервер:
+1. Для локального запуска откройте `index.html` двойным кликом.
+2. Либо запустите `Start Plotweave.bat` — он откроет приложение в браузере по умолчанию.
+3. Либо поднимите локальный статический сервер:
 
 ```bash
 python -m http.server 8123
