@@ -234,26 +234,6 @@ node tests/validate.mjs
 
 Перед публикацией изменений полезно вручную открыть приложение по `file://` и через статический сервер, проверить создание проекта, переключение языка, плейтест и экспорт.
 
-## Публикация
-
-Проект можно выложить как статический сайт без сборки:
-
-1. Загрузите содержимое папки в репозиторий GitHub.
-2. Включите **Settings → Pages** и выберите ветку `main`, папку `/ (root)`.
-3. Откройте `https://<username>.github.io/<repository>/` — для этого проекта: [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/).
-
-Для PWA нужен HTTPS — GitHub Pages подходит. Если репозиторий ещё не создан:
-
-```bash
-git init
-git add .
-git commit -m "Plotweave Studio 2.0"
-git branch -M main
-git remote add origin https://github.com/Nohci-Software/plotweave-studio.git
-git push -u origin main
-```
-
-Если репозиторий будет называться иначе, измените URL remote и константу `REPO_URL` в `js/utils.js` (ссылка «Исходный код» в приложении).
 
 ## Лицензия
 
