@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
 [![PWA: installable](https://img.shields.io/badge/PWA-installable-8b5cf6.svg)](manifest.webmanifest)
+[![Website: live](https://img.shields.io/badge/website-live-22c55e.svg)](https://nohci-software.github.io/plotweave-studio/)
 [![Build: none](https://img.shields.io/badge/build-none-22c55e.svg)](#разработка-и-проверка)
 [![Made by Nohci Software](https://img.shields.io/badge/made%20by-Nohci%20Software-0ea5e9.svg)](https://github.com/Nohci-Software)
 
@@ -16,6 +17,8 @@
 Приложение не требует установки или сборки: это статический сайт на HTML/CSS/JS, который открывается прямо в браузере. Для работы не нужен бэкенд, а проекты остаются в локальном хранилище браузера.
 
 Разрабатывается командой [Nohci Software](https://github.com/Nohci-Software).
+
+**Сайт:** [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/)
 
 ![Главный экран Plotweave Studio](docs/preview.png)
 
@@ -52,9 +55,10 @@ Open `index.html`, run `Start Plotweave.bat`, or serve the folder with any stati
 
 ## Быстрый старт
 
-1. Откройте `index.html` двойным кликом.
-2. Либо запустите `Start Plotweave.bat` — он откроет приложение в браузере по умолчанию.
-3. Либо поднимите локальный статический сервер:
+1. Откройте сайт: [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/).
+2. Для локального запуска откройте `index.html` двойным кликом.
+3. Либо запустите `Start Plotweave.bat` — он откроет приложение в браузере по умолчанию.
+4. Либо поднимите локальный статический сервер:
 
 ```bash
 python -m http.server 8123
@@ -236,7 +240,7 @@ node tests/validate.mjs
 
 1. Загрузите содержимое папки в репозиторий GitHub.
 2. Включите **Settings → Pages** и выберите ветку `main`, папку `/ (root)`.
-3. Откройте `https://<username>.github.io/<repository>/`.
+3. Откройте `https://<username>.github.io/<repository>/` — для этого проекта: [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/).
 
 Для PWA нужен HTTPS — GitHub Pages подходит. Если репозиторий ещё не создан:
 
