@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plotweave Studio — a game design tool for branching stories, variables and worldbuilding.">
+  <meta name="theme-color" content="#0a0b10">
+  <meta name="application-name" content="Plotweave Studio">
+  <title>Plotweave Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Cpath d='M9 8v15h14M15 8v9h8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Plotweave">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button class="brand brand-button" id="btn-home" title="Plotweave Studio" aria-label="Plotweave Studio">
+      <div class="brand-mark">P</div>
+      <div class="brand-text">
+        <div class="brand-name">PLOTWEAVE</div>
+        <div class="brand-sub" data-i18n="app.tagline">Narrative Design Studio</div>
+      </div>
+    </button>
+
+    <div class="project-wrap">
+      <span class="project-label" data-i18n="top.project">Проект</span>
+      <input id="project-name" class="project-name" type="text" spellcheck="false" aria-label="Название проекта" data-i18n-aria="top.projectName">
+    </div>
+
+    <div class="top-actions">
+      <span id="save-state" class="save-state" title="Проект автоматически сохраняется в браузере" data-i18n-title="top.saveHint">
+        <i></i><span data-i18n="top.saved">Сохранено</span>
+      </span>
+      <div class="btn-group">
+        <button id="btn-undo" class="icon-btn" title="Отменить (Ctrl+Z)" aria-label="Отменить" data-i18n-title="top.undo" data-i18n-aria="top.undo">
+          <svg viewBox="0 0 20 20"><path d="M7 5 3 9l4 4M3.5 9H12a4 4 0 0 1 0 8h-2" /></svg>
+        </button>
+        <button id="btn-redo" class="icon-btn" title="Повторить (Ctrl+Y)" aria-label="Повторить" data-i18n-title="top.redo" data-i18n-aria="top.redo">
+          <svg viewBox="0 0 20 20"><path d="M13 5l4 4-4 4M16.5 9H8a4 4 0 0 0 0 8h2" /></svg>
+        </button>
+      </div>
+      <button id="btn-github" class="btn ghost github-btn" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7A11.3 11.3 0 0 0 .7 12a11.3 11.3 0 0 0 7.7 10.7c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.1 1.2a10.7 10.7 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+        <span data-i18n="top.github">GitHub</span>
+      </button>
+      <button id="btn-validate" class="btn ghost">
+        <svg viewBox="0 0 20 20"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7.5v4M10 14.2v.3"/></svg>
+        <span data-i18n="top.validate">Проверка</span>
+      </button>
+      <div class="menu-wrap">
+        <button id="btn-file" class="btn">
+          <span data-i18n="top.file">Файл</span>
+          <svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
+        </button>
+        <div id="file-menu" class="dropdown hidden">
+          <button data-action="home" data-i18n="file.home">Главное меню</button>
+          <button data-action="new" data-i18n="file.new">Новый проект</button>
+          <button data-action="sample" data-i18n="file.sample">Загрузить пример</button>
+          <div class="dropdown-sep"></div>
+          <button data-action="import" data-i18n="file.import">Импорт JSON…</button>
+          <button data-action="export-json" data-i18n="file.exportJson">Экспорт JSON</button>
+          <button data-action="export-md" data-i18n="file.exportMd">Экспорт Markdown</button>
+          <div class="dropdown-sep"></div>
+          <button data-action="clear-local" class="danger" data-i18n="file.reset">Сбросить локальные данные</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <button id="btn-help" class="icon-btn" title="Справка (?)" aria-label="Справка" data-i18n-title="top.help" data-i18n-aria="top.help">?</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы" data-i18n-aria="nav.sections">
+    <button class="tab active" data-tab="graph">
+      <svg viewBox="0 0 20 20"><circle cx="4" cy="10" r="2"/><circle cx="16" cy="4.5" r="2"/><circle cx="16" cy="15.5" r="2"/><path d="M6 10h3.5c1.5 0 2-1 3-2.5C13.4 6 14 4.5 14 4.5M6 10h3.5c1.5 0 2 1 3 2.5 1 1.5 1.5 3 1.5 3"/></svg>
+      <span data-i18n="nav.graph">Схема</span> <span class="tab-count" id="count-graph">0</span>
+    </button>
+    <button class="tab" data-tab="database">
+      <svg viewBox="0 0 20 20"><ellipse cx="10" cy="4.5" rx="6.5" ry="2.5"/><path d="M3.5 4.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>
+      <span data-i18n="nav.database">База данных</span> <span class="tab-count" id="count-database">0</span>
+    </button>
+    <button class="tab" data-tab="docs">
+      <svg viewBox="0 0 20 20"><path d="M5 2.5h7l4 4v11H5z"/><path d="M12 2.5v4h4M8 10h5M8 13h5"/></svg>
+      <span data-i18n="nav.docs">Документация</span> <span class="tab-count" id="count-docs">0</span>
+    </button>
+    <button class="tab" data-tab="playtest">
+      <svg viewBox="0 0 20 20"><path d="M6 4.5 15 10l-9 5.5z"/></svg>
+      <span data-i18n="nav.playtest">Плейтест</span>
+    </button>
+    <div class="tab-spacer"></div>
+    <div class="tab-hint" data-i18n="nav.hint">Двойной клик по схеме — быстрый узел</div>
+  </nav>
+
+  <main class="workspace">
+    <!-- ==================== GRAPH ==================== -->
+    <section class="panel active" id="panel-graph">
+      <div class="graph-shell">
+        <aside class="palette">
+          <div class="panel-label" data-i18n="graph.addNode">Добавить узел</div>
+          <div id="palette-list" class="palette-list"></div>
+          <div class="palette-tip">
+            <strong data-i18n="graph.howTo">Как строить схему</strong>
+            <p data-i18n="graph.howToText">Тяните от точки справа к точке слева. Панорама — перетаскивание фона, масштаб — колесо мыши.</p>
+          </div>
+          <div class="palette-stats" id="graph-stats"></div>
+        </aside>
+
+        <div class="graph-main">
+          <div class="graph-toolbar">
+            <div class="crumb">
+              <span class="crumb-title" data-i18n="graph.title">Схема сценария</span>
+              <span class="crumb-meta" id="graph-count"></span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn small ghost" id="btn-layout" data-i18n="graph.arrange" title="Разложить узлы по уровням">Упорядочить</button>
+              <div class="zoom-group">
+                <button class="icon-btn small" id="btn-zoom-out" data-i18n-title="graph.zoomOut" aria-label="Уменьшить" data-i18n-aria="graph.zoomOut">−</button>
+                <button class="zoom-label" id="zoom-label" data-i18n-title="graph.resetZoom" title="Сбросить масштаб">100%</button>
+                <button class="icon-btn small" id="btn-zoom-in" data-i18n-title="graph.zoomIn" aria-label="Увеличить" data-i18n-aria="graph.zoomIn">+</button>
+              </div>
+              <button class="btn small ghost" id="btn-fit" data-i18n="graph.fit" title="Вписать схему в экран">Вписать</button>
+            </div>
+          </div>
+
+          <div class="graph-stage" id="graph-stage">
+            <svg id="edge-layer" class="edge-layer" aria-hidden="true"></svg>
+            <div class="graph-world" id="graph-world">
+              <div id="node-layer"></div>
+            </div>
+            <div class="stage-empty hidden" id="stage-empty">
+              <div class="stage-empty-icon">◇</div>
+              <h3 data-i18n="graph.emptyTitle">Схема пуста</h3>
+              <p data-i18n="graph.emptyText">Добавьте узел «Старт» и «Сцену», затем соедините их.</p>
+              <button class="btn primary" id="btn-empty-add" data-i18n="graph.emptyCta">Создать стартовую схему</button>
+            </div>
+            <div class="stage-legend">
+              <span><i class="lg-dot start"></i><b data-i18n="graph.legendStart">старт</b></span>
+              <span><i class="lg-dot scene"></i><b data-i18n="graph.legendScene">сцена</b></span>
+              <span><i class="lg-dot choice"></i><b data-i18n="graph.legendChoice">выбор</b></span>
+              <span><i class="lg-dot logic"></i><b data-i18n="graph.legendLogic">логика</b></span>
+              <span><i class="lg-dot end"></i><b data-i18n="graph.legendEnd">финал</b></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="inspector" id="inspector"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== DATABASE ==================== -->
+    <section class="panel" id="panel-database">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="db.title">База данных</h1>
+            <p class="page-sub" data-i18n="db.subtitle">Переменные сценария и справочник сущностей мира: персонажи, предметы, локации, квесты.</p>
+          </div>
+          <div class="segmented" id="db-tabs">
+            <button data-db="vars" class="active"><span data-i18n="db.vars">Переменные</span> <span id="db-var-count">0</span></button>
+            <button data-db="entries"><span data-i18n="db.entries">Записи</span> <span id="db-entry-count">0</span></button>
+          </div>
+        </div>
+        <div id="db-body" class="db-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DOCS ==================== -->
+    <section class="panel" id="panel-docs">
+      <div class="page page-docs">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="docs.title">Документация</h1>
+            <p class="page-sub" data-i18n="docs.subtitle">Дизайн-документ проекта. Поддерживается Markdown.</p>
+          </div>
+          <button class="btn primary" id="btn-add-doc">
+            <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+            <span data-i18n="docs.new">Новая страница</span>
+          </button>
+        </div>
+        <div class="docs-shell">
+          <aside class="docs-list" id="docs-list"></aside>
+          <div class="docs-editor" id="docs-editor"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLAYTEST ==================== -->
+    <section class="panel" id="panel-playtest">
+      <div class="playtest-shell">
+        <aside class="playtest-side">
+          <div class="playtest-side-head">
+            <div>
+              <div class="panel-label" data-i18n="play.session">Сессия</div>
+              <div class="playtest-session-title" id="play-session-title" data-i18n="play.notStarted">Не запущена</div>
+            </div>
+            <button class="icon-btn" id="btn-play-restart" data-i18n-title="play.restart" title="Начать заново" aria-label="Начать заново" data-i18n-aria="play.restart">
+              <svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v5h-5"/></svg>
+            </button>
+          </div>
+          <div class="play-section">
+            <div class="play-section-head" data-i18n="play.variables">Переменные</div>
+            <div id="play-vars" class="play-vars"></div>
+          </div>
+          <div class="play-section play-log-section">
+            <div class="play-section-head" data-i18n="play.log">Журнал</div>
+            <div id="play-log" class="play-log"></div>
+          </div>
+        </aside>
+        <div class="playtest-main" id="playtest-main"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MAIN MENU ==================== -->
+  <section id="home-screen" class="home-screen hidden" aria-hidden="true">
+    <header class="home-top">
+      <div class="home-brand">
+        <div class="brand-mark">P</div>
+        <div class="brand-text">
+          <div class="brand-name">PLOTWEAVE</div>
+          <div class="brand-sub" data-i18n="app.tagline">Narrative Design Studio</div>
+        </div>
+      </div>
+      <div class="home-top-actions">
+        <div class="home-lang" role="group" aria-label="Language">
+          <button data-home-lang="ru" id="home-lang-ru">RU</button>
+          <button data-home-lang="en" id="home-lang-en">EN</button>
+        </div>
+        <button class="home-account" id="home-account"></button>
+        <button class="icon-btn home-settings" id="home-settings" data-i18n-title="settings.title" title="Настройки" aria-label="Настройки" data-i18n-aria="settings.title">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6"/><path d="M16.2 12.3a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3.4v-2.4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v2.4h-.2a1.7 1.7 0 0 0-1.5 1.1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="home-hero">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span class="hero-dot"></span><span data-i18n="home.eyebrow">Ваш нарративный рабочий стол</span></div>
+          <h1 data-i18n="home.title">Истории начинаются со схемы</h1>
+          <p data-i18n="home.subtitle">Планируйте ветки, проверяйте условия, собирайте мир и играйте историю — всё в одном пространстве.</p>
+          <div class="hero-actions">
+            <button class="btn primary large" id="home-new">
+              <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+              <span data-i18n="home.new">Новый проект</span>
+            </button>
+            <button class="btn ghost large" id="home-sample">
+              <svg viewBox="0 0 20 20"><path d="M6.5 4.5 15 10l-8.5 5.5z"/></svg>
+              <span data-i18n="home.openSample">Открыть пример</span>
+            </button>
+            <button class="btn ghost large" id="home-import">
+              <svg viewBox="0 0 20 20"><path d="M10 14V5m0 0 4 4m-4-4L6 9M3.5 15.5h13"/></svg>
+              <span data-i18n="home.import">Импортировать JSON</span>
+            </button>
+            <button class="btn ghost large hidden" id="home-install">
+              <svg viewBox="0 0 20 20"><path d="M10 3v9m0 0 4-4m-4 4L6 8M3.5 15.5h13"/></svg>
+              <span data-i18n="pwa.install">Установить приложение</span>
+            </button>
+            <input type="file" id="home-import-file" accept=".json,application/json" hidden>
+          </div>
+          <div class="hero-trust">
+            <span><i></i><span data-i18n="app.offline">Данные остаются в браузере</span></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-1"></div>
+          <div class="hero-orbit orbit-2"></div>
+          <div class="hero-node hero-node-1"><span>◆</span><b data-i18n="node.start">Старт</b></div>
+          <div class="hero-node hero-node-2"><span>▤</span><b data-i18n="node.scene">Сцена</b></div>
+          <div class="hero-node hero-node-3"><span>⑂</span><b data-i18n="node.choice">Выбор</b></div>
+          <div class="hero-node hero-node-4"><span>■</span><b data-i18n="node.end">Финал</b></div>
+          <svg class="hero-links" viewBox="0 0 420 320">
+            <path d="M96 150 C 156 150, 160 92, 222 92" />
+            <path d="M96 150 C 156 150, 160 230, 222 230" />
+            <path d="M270 92 C 320 92, 320 146, 352 146" />
+            <path d="M270 230 C 320 230, 320 176, 352 176" />
+          </svg>
+          <div class="hero-glow"></div>
+        </div>
+      </section>
+
+      <section class="home-library">
+        <div class="home-library-head">
+          <div>
+            <div class="library-title-row">
+              <h2 data-i18n="home.projects">Сохранённые проекты</h2>
+              <span class="library-count" id="home-project-count"></span>
+            </div>
+            <p data-i18n="home.projectsSub">Всё хранится локально в этом браузере</p>
+          </div>
+          <label class="search-box home-search-box">
+            <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg>
+            <input type="text" id="home-search" placeholder="Найти проект…" aria-label="Поиск проекта" data-i18n-placeholder="home.search" data-i18n-aria="home.search">
+          </label>
+        </div>
+        <div class="project-grid" id="home-projects"></div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <span data-i18n="app.vendor">Nohci Software</span>
+      <span class="home-footer-dot">·</span>
+      <a class="home-footer-link" href="https://github.com/Nohci-Software/plotweave-studio" target="_blank" rel="noopener noreferrer" data-repo-link data-i18n="settings.sourceCode">Исходный код</a>
+      <span class="home-footer-dot">·</span>
+      <span data-i18n="settings.license">MIT</span>
+      <span class="home-footer-spacer"></span>
+      <span data-i18n="app.offline">Данные остаются в браузере</span>
+    </footer>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="context-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/expr.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/playtest.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
