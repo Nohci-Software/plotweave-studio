@@ -24,7 +24,11 @@
 
 Проект создан и публикуется в рамках [Nohci Software](https://github.com/Nohci-Software). Разработкой занимается один автор при содействии ИИ-инструментов.
 
-**Сайт:** [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/)
+<p align="center">
+  <a href="https://nohci-software.github.io/plotweave-studio/"><strong>Открыть Plotweave Studio →</strong></a>
+</p>
+
+---
 
 ![Главный экран Plotweave Studio](docs/preview.png)
 

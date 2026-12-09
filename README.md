@@ -24,7 +24,11 @@ The application requires no installation or build process. It is a static HTML/C
 
 The project is created and published under [Nohci Software](https://github.com/Nohci-Software). Development is carried out by a single author with the assistance of AI tools.
 
-**Website:** [nohci-software.github.io/plotweave-studio](https://nohci-software.github.io/plotweave-studio/)
+<p align="center">
+  <a href="https://nohci-software.github.io/plotweave-studio/"><strong>Open Plotweave Studio →</strong></a>
+</p>
+
+---
 
 ![Plotweave Studio main screen](docs/preview.png)
 
