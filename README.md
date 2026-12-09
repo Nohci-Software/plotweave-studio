@@ -237,7 +237,8 @@ Prior to submitting your changes, please run `node tests/validate.mjs` and confi
 
 ## AI Disclosure
 
-This project was developed primarily with the assistance of AI tools. AI was used for source-code generation, feature implementation, and problem-solving throughout the development process.\n
+This project was developed primarily with the assistance of AI tools. AI was used for source-code generation, feature implementation, and problem-solving throughout the development process.
+
 The project was initiated and published by its author under Nohci Software as an experiment in AI-assisted software development.
 
 ## License
