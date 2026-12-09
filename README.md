@@ -179,8 +179,8 @@ If a project from an older version remains in the browser (`ludica.project.v1`),
 PlotweaveStudio/
 ├─ index.html            — application markup
 ├─ Start Plotweave.bat   — launch in the default browser
-├─ README.md             — Russian documentation
-├─ README.en.md          — English documentation
+├─ README.md             — English documentation
+├─ README.ru.md          — Russian documentation
 ├─ LICENSE               — MIT license
 ├─ .editorconfig         — shared formatting rules
 ├─ .gitattributes        — line endings and binary files
