@@ -45,9 +45,9 @@ The project is created and published under [Nohci Software](https://github.com/N
 - [Project Structure](#project-structure)
 - [Demo Project](#demo-project)
 - [Development and Validation](#development-and-validation)
-- [License](#license)
 - [Contributing](#contributing)
 - [AI Disclosure](#ai-disclosure)
+- [License](#license)
 
 ## Quick Start
 
@@ -230,16 +230,16 @@ The script checks the syntax of all `js/*.js` files and `sw.js`, matching RU/EN 
 
 Before publishing changes, it is useful to open the application manually through both `file://` and a static server, then test project creation, language switching, playtest, and export.
 
-## License
-
-This project is distributed under the [MIT License](LICENSE).
-
 ## Contributing
 
 The project is maintained by a single author under Nohci Software, with the assistance of AI tools. Suggestions, bug reports, and contributions are welcome.
+Prior to submitting your changes, please run `node tests/validate.mjs` and confirm that the application opens via the `file://` protocol and from a standard static web server.
 
 ## AI Disclosure
 
-This project was developed primarily with the assistance of AI tools. AI was used for source-code generation, feature implementation, and problem-solving throughout the development process.
-
+This project was developed primarily with the assistance of AI tools. AI was used for source-code generation, feature implementation, and problem-solving throughout the development process.\n
 The project was initiated and published by its author under Nohci Software as an experiment in AI-assisted software development.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).
