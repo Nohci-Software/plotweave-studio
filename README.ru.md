@@ -179,8 +179,8 @@ Plotweave — Progressive Web App: его можно установить как
 PlotweaveStudio/
 ├─ index.html            — разметка приложения
 ├─ Start Plotweave.bat   — запуск в браузере по умолчанию
-├─ README.md             — документация на русском языке
-├─ README.en.md         — documentation in English
+├─ README.md             — документация на английском языке
+├─ README.ru.md         — документация на русском языке 
 ├─ LICENSE               — лицензия MIT
 ├─ .editorconfig         — общие правила форматирования
 ├─ .gitattributes        — переносы строк и бинарные файлы
